@@ -187,6 +187,30 @@
       .message { font-size: 11.5px; }
     }
 
+    /* 雪（期間限定：2027/1/15まで。外すときはこのブロックと .snow のdivを消す） */
+    .snow {
+      position: absolute; inset: 0; z-index: 2;
+      overflow: hidden; pointer-events: none;
+    }
+    .snow i {
+      position: absolute; top: -12px; left: var(--x);
+      width: var(--s); height: var(--s); border-radius: 50%;
+      background: #e8eef6; opacity: var(--o);
+      box-shadow: 0 0 4px rgba(232,238,246,0.55);
+      animation: snow-fall var(--d) linear var(--y) infinite;
+    }
+    @keyframes snow-fall {
+      0%   { transform: translate3d(0, -12px, 0); }
+      50%  { transform: translate3d(var(--w), 50vh, 0); }
+      100% { transform: translate3d(0, 105vh, 0); }
+    }
+    @media (max-width: 768px) {
+      .snow i:nth-child(n+19) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .field, .field i, .waves svg { animation: none !important; }
     }
@@ -263,6 +287,11 @@
         <path d="M-20,488 Q100,446 200,474 T400,452"/>
       </g>
     </svg>
+
+    <!-- 雪（期間限定：2027/1/15まで） -->
+    <div class="snow" aria-hidden="true">
+      <i style="--x:32.7%;--s:2.5px;--o:0.53;--d:14.6s;--y:-12.0s;--w:-24px"></i><i style="--x:36.8%;--s:2px;--o:0.76;--d:16.6s;--y:-1.4s;--w:10px"></i><i style="--x:7.8%;--s:2px;--o:0.6;--d:14.7s;--y:-8.3s;--w:-16px"></i><i style="--x:62.8%;--s:3.5px;--o:0.78;--d:20.9s;--y:-8.3s;--w:-16px"></i><i style="--x:5.6%;--s:2.5px;--o:0.48;--d:15.7s;--y:-1.8s;--w:-10px"></i><i style="--x:55.9%;--s:4px;--o:0.43;--d:21.0s;--y:-13.4s;--w:-10px"></i><i style="--x:10.5%;--s:4px;--o:0.38;--d:14.7s;--y:-3.0s;--w:24px"></i><i style="--x:53.1%;--s:3px;--o:0.56;--d:25.1s;--y:-9.1s;--w:-16px"></i><i style="--x:78.8%;--s:4px;--o:0.7;--d:15.0s;--y:-4.5s;--w:10px"></i><i style="--x:86.8%;--s:4px;--o:0.55;--d:21.3s;--y:-1.6s;--w:16px"></i><i style="--x:42.0%;--s:3px;--o:0.42;--d:19.9s;--y:-0.8s;--w:24px"></i><i style="--x:8.6%;--s:3.5px;--o:0.61;--d:24.5s;--y:-7.7s;--w:24px"></i><i style="--x:35.3%;--s:3px;--o:0.61;--d:19.5s;--y:-16.4s;--w:-10px"></i><i style="--x:47.5%;--s:4px;--o:0.38;--d:22.8s;--y:-7.1s;--w:16px"></i><i style="--x:98.3%;--s:3px;--o:0.48;--d:18.6s;--y:-12.4s;--w:-24px"></i><i style="--x:93.2%;--s:3px;--o:0.43;--d:15.4s;--y:-0.9s;--w:-10px"></i><i style="--x:13.7%;--s:2.5px;--o:0.53;--d:25.0s;--y:-12.4s;--w:-16px"></i><i style="--x:45.0%;--s:3.5px;--o:0.48;--d:15.6s;--y:-6.7s;--w:16px"></i><i style="--x:28.3%;--s:3px;--o:0.79;--d:22.2s;--y:-8.4s;--w:-16px"></i><i style="--x:15.8%;--s:2.5px;--o:0.42;--d:21.9s;--y:-0.3s;--w:16px"></i><i style="--x:18.9%;--s:3px;--o:0.35;--d:19.0s;--y:-7.0s;--w:16px"></i><i style="--x:32.2%;--s:2.5px;--o:0.66;--d:20.2s;--y:-12.5s;--w:24px"></i><i style="--x:73.5%;--s:3px;--o:0.75;--d:23.4s;--y:-20.5s;--w:16px"></i><i style="--x:39.5%;--s:3px;--o:0.53;--d:19.8s;--y:-7.9s;--w:-16px"></i><i style="--x:7.6%;--s:2.5px;--o:0.55;--d:15.3s;--y:-9.2s;--w:-24px"></i><i style="--x:1.0%;--s:2.5px;--o:0.59;--d:25.4s;--y:-15.6s;--w:-24px"></i><i style="--x:86.7%;--s:3.5px;--o:0.52;--d:21.6s;--y:-20.6s;--w:16px"></i><i style="--x:36.7%;--s:2px;--o:0.4;--d:19.9s;--y:-19.5s;--w:10px"></i>
+    </div>
 
     <div class="hero-inner">
       <img src="/logo-mark.png" alt="ascent-secure" class="hero-mark">
